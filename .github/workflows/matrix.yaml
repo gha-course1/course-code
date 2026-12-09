@@ -3,12 +3,12 @@ on: [push]
 
 jobs:
     node-matrix:
-        continue-on-error: false
+        continue-on-error: ${{ matrix.experimental == true }}
         strategy:
             matrix:
                 os: [ubuntu-latest, windows-latest]
                 node-version: [21,22,23]
-                includes: 
+                include: 
                     - os: ubuntu-latest
                       is-ubuntu: true
                     - os: macos-latest
